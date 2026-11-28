@@ -2,10 +2,10 @@
 
 > The creative process IS event-driven. This document encodes that truth in the vocabulary LLMs reason about natively: states, transitions, guards, events — and now names the runtime that will execute it, for the LLM that wants to move from framing to a running board.
 
-**Version**: 2.0
-**Document ID**: llms-stc-state-machine-v2.0
-**Date**: 2026-08-14
-**Supersedes**: v1.1 (2026-03-02)
+**Version**: 2.1
+**Document ID**: llms-stc-state-machine-v2.1
+**Date**: 2026-11-28
+**Supersedes**: v2.0 (2026-08-14), v1.1 (2026-03-02)
 **Related**: `llms-structural-tension-charts.txt`, `llms-creative-orientation.txt`, `llms-pde.txt`, `llms-rise-framework.txt`, `llms-delayed-resolution-principle.md`
 
 ---
@@ -259,6 +259,15 @@ Optional. Nothing above depends on it. But when an LLM wants the chart to actual
 drawn, or to be edited by a human and an agent at the same time, this is the suite — published,
 versioned, and usable from a cold start.
 
+Since v2.0 the suite has become a loom for a whole system, not only its machines. A chart drawn
+as a state machine is now one drawing beside others: the data it acts on (an entity-relationship
+diagram, `.erdf.json`), the usage scenarios that walk through it (sequences, `.sqdf.json`), and
+a system (`.sysdf.json`) that lists them and checks every name that crosses between them. A
+scenario is replayed through the machines by the runtime's own rules, so a sequence and a chart
+are two ways to tell the same story and the replay names where they disagree. A decision model
+(`.dmdf.json`) is proposed as the fourth kind of drawing (jgwill/smcraft#32). The chart stays
+what it was: the drawing that runs.
+
 It was formerly named `smcraft` on npm and PyPI. **That name is deprecated.** The current family
 is not retyped here. The block below is pulled from that repo's own index by
 `__PULL_upstream.sh`, so a version bump upstream arrives here without anyone editing this
@@ -271,15 +280,15 @@ Ten published npm packages, plus the Python engine on PyPI. The designer source 
 |---|---|
 | `npm i @miadi/stateloom-engine` (0.4.4) | The engine. SMDF parser, validator (a subset of V001–V014 — see below), hierarchical runtime, the `Machine` SMDF interpreter, TypeScript code generator. |
 | `pip install miadi-stateloom-engine` (0.2.1) | The Python twin of the engine: the full validator V001–V014, the Python code generator, and the `smcg` CLI. |
-| `npm i @miadi/stateloom-protocol` (0.1.8) | Zero-runtime-dependency foundation: patch ops, diff/apply, wire envelopes, layout, edge routing, viewport math, ASCII/Mermaid render, export naming, env aliasing. |
-| `npm i @miadi/stateloom-client` (0.1.2) | Framework-agnostic socket.io-client wrapper: join / patch / full / presence with auto-resync. |
-| `npm i @miadi/stateloom` (0.1.4) | The socket.io hub. Bin `smcraft-bridge`. |
-| `npm i @miadi/stateloom-react` (0.1.6) | React 19 binding: `useSmcraftBridge`, session core. Re-exports the protocol's viewport helpers at the address the web designer has always imported them from. |
-| `npm i @miadi/stateloom-canvas` (0.1.4) | The design surface as a mountable component: `<StateMachineCanvas>` — wheel/⌃wheel/middle-drag/Space+drag/pinch navigation, composite drill-down, box dragging, routed edges, settled event chips, zoom HUD. Props in, callbacks out; every colour a `--slc-*` CSS variable. Ship `@miadi/stateloom-canvas/styles.css` with it. |
-| `npm i -g @miadi/stateloom-cli` (0.1.3) | Bin `smcx` — drive the loom from a terminal. |
+| `npm i @miadi/stateloom-protocol` (0.1.16) | Zero-runtime-dependency foundation: patch ops, diff/apply, wire envelopes, layout, edge routing, viewport math, ASCII/Mermaid render, export naming, env aliasing; the ERD, sequence and system formats with their validators, the links between drawings, the scenario replay and reconcile; tours and marks. |
+| `npm i @miadi/stateloom-client` (0.1.4) | Framework-agnostic socket.io-client wrapper: join / patch / full / presence with auto-resync. |
+| `npm i @miadi/stateloom` (0.1.8) | The socket.io hub. Bin `smcraft-bridge`. |
+| `npm i @miadi/stateloom-react` (0.1.11) | React 19 binding: `useSmcraftBridge`, session core, the stage (`useStage`, `createStageSession`, `browserVoice`, `browserDictation`) and talking on the canvas (`createTakeRecorder`, `createCompanionThread`). Re-exports the protocol's viewport helpers at the address the web designer has always imported them from. |
+| `npm i @miadi/stateloom-canvas` (0.1.10) | The design surfaces as mountable components: `<StateMachineCanvas>`, `<EntityRelationshipCanvas>` (crow's foot or Chen), `<SequenceCanvas>`, and the stage's `<StageOverlay>`, `<StageCaption>` and mark cards. `<StateMachineCanvas>` — wheel/⌃wheel/middle-drag/Space+drag/pinch navigation, composite drill-down, box dragging, routed edges, settled event chips, zoom HUD. Props in, callbacks out; every colour a `--slc-*` CSS variable. Ship `@miadi/stateloom-canvas/styles.css` with it. |
+| `npm i -g @miadi/stateloom-cli` (0.1.7) | Bin `smcx` — drive the loom from a terminal. |
 | `npx -y @miadi/stateloom-mcp` (0.4.1) | The MCP server. Bins `stateloom-mcp` and legacy `smcraft-mcp`. |
-| `npx -y @miadi/stateloom-skills` (0.3.2) | Bin `stateloom` — installs agent skills into `.claude/skills/`. |
-| `npx -y @miadi/stateloom-web` (0.3.5) | Bin `stateloom-web` — the visual designer, prebuilt. Serves on 4598; reads its bridge URL at runtime from `GET /api/config`, so a published build carries nobody's URL and a redeploy is a restart, never a rebuild. |
+| `npx -y @miadi/stateloom-skills` (0.5.0) | Bin `stateloom` — installs agent skills into `.claude/skills/`; `stateloom docker up` runs the whole loom behind one port. |
+| `npx -y @miadi/stateloom-web` (0.3.7) | Bin `stateloom-web` — the visual designer, prebuilt. Serves on 4598; reads its bridge URL at runtime from `GET /api/config`, so a published build carries nobody's URL and a redeploy is a restart, never a rebuild. |
 
 Dependency direction: everything points at `@miadi/stateloom-protocol`. Nothing points back.
 
@@ -350,8 +359,9 @@ is also the order to think in.
 The rest of the surface reads (`get_definition`, `get_project_file`, `list_states`,
 `list_events`, `load_definition`), builds (`add_event`), removes (`remove_state`), generates code
 (`generate_code`) or leaves working notes for whoever opens the board next (`get_notes`,
-`set_notes`). The server also carries a second document type — entity-relationship diagrams — with
-its own tools. The live count and the full list are in
+`set_notes`). The server also carries the other drawings of a system — entity-relationship diagrams,
+sequences, and the system that joins them — each with its own tools, and the stage tools that
+show a drawing on a person's canvas and read what they mark on it. The live count and the full list are in
 [`llms-stateloom-suite.md`](llms-stateloom-suite.md); this section maps chart operations, not the
 inventory.
 
@@ -419,9 +429,9 @@ on a private network.
 
 The comprehension layer is consumed by several tools and tied to none:
 
-- **stateloom** (formerly smcraft) — the state-machine suite above. Executes a chart, draws it,
-  syncs it live, generates code from it, and exports a specification. Optional runtime, not a
-  dependency of the framing.
+- **stateloom** (formerly smcraft) — the suite above. Executes a chart, draws it, syncs it live,
+  generates code from it, and exports a specification; draws the data and the scenarios beside
+  it and checks them against it as one system. Optional runtime, not a dependency of the framing.
 - **coaia-narrative** — the MCP tool that manages STC charts as charts. Its operations are the
   event model in another skin:
   `create_structural_tension_chart` instantiates a machine · `manage_action_step` defines a
@@ -468,6 +478,14 @@ prompt can write back the spec that prompt was reaching for — Exportation, in 
 
 Which means provenance survives the whole journey: the ambiguity someone refused to silently
 resolve at the prompt stage is still legible in the specification at the end.
+
+Since RISE 2.3.0 the last arrow runs both ways. A new specification is written with its
+drawings: the chart as a state machine, the data as an ERD, each Creative Advancement Scenario
+as a sequence, one `<topic>.sysdf.json` listing them beside the prose. `generate_rispec` with
+the system active writes one specification, each scenario path a Creative Advancement Scenario.
+RISE 3.0 (jgwill/llms-txt#48) binds the prose and the system as one model, and the repository's
+`.miadi/capabilities.jsonl` names the system that draws each capability, so an agent can walk
+from what a repository provides to the chart that specifies it.
 
 ---
 

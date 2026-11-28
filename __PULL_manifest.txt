@@ -59,8 +59,8 @@ mode    = section
 section = ## MCP Server (@medicine-wheel/mcp)
 
 [llms-stateloom-suite.md]
-title   = Stateloom — The Suite That Runs a Chart
-intro   = The published `@miadi/stateloom-*` family: packages and versions, SMDF and ERDF, the MCP tool surface, the `smcx` terminal, the agent skills, and the environment contract. The runtime named by llms-stc-state-machine.md §6.
+title   = Stateloom — The Loom Where a Specification's Drawings Are Made
+intro   = The published `@miadi/stateloom-*` family: the drawings it holds (state machines, ERDs, sequences and the systems that join them, with a decision model proposed), where it sits in the Miadi Factory, RISE and the Medicine Wheel, packages and versions, the MCP tool surface, the `smcx` terminal, the agent skills, and the environment contract. The runtime named by llms-stc-state-machine.md §6, and the loom RISE 2.3.0 draws specifications on.
 source  = jgwill/smcraft
 file    = llms.txt
 mode    = copy

@@ -222,8 +222,8 @@
 - **Docs**: [docs/storytelling.md](./docs/storytelling.md)
 - **Related**: llms-creative-orientation.txt, llms-rise-framework.txt, llms-structural-tension-charts.txt, llms-narrative-beats.txt, llms-narrative-remixing.txt
 
-## Stateloom (formerly SMCraft) — State Machine Craft
-> Design, validate, generate, run and live-edit hierarchical state machines from one `.smdf.json` document — and entity-relationship diagrams from `.erdf.json` beside them. The `@miadi/stateloom-*` family on npm plus `miadi-stateloom-engine` on PyPI: engine, protocol, hub, clients, canvas, the `smcx` terminal, an MCP server, an agent skill pack and the prebuilt designer. The `smcraft` package names are deprecated. This is the runtime that executes llms-stc-state-machine.md; the package table and tool counts live in the pulled file, not in this summary.
+## Stateloom (repository SMCraft) — the drawing loom of the Miadi Factory
+> Where a specification's drawings are made (RISE 2.3.0): a system's data as an ERD (`.erdf.json`), its behaviours as state machines (`.smdf.json`), its usage scenarios as sequences (`.sqdf.json`), and the system that joins them (`.sysdf.json`), checked against each other, with the scenarios replayed through the machines and the machines run. A decision model (`.dmdf.json`) is proposed as the fourth kind of drawing. An agent and a person edit the same drawing live, and the agent shows its work on the person's canvas while reading what they mark. The `@miadi/stateloom-*` family on npm, `miadi-stateloom-engine` on PyPI, the Claude Code plugin `miadi-stateloom`. The repository's `.miadi/capabilities.jsonl` says what it provides, for the Medicine Wheel's repository mapping. This is the runtime that executes llms-stc-state-machine.md; the package table and tool counts live in the pulled file, not in this summary.
 - **Link**: [llms-stateloom-suite.md](./llms-stateloom-suite.md) *(pulled)*
 - **Canonical**: [docs.smcraft.jgwill.com/llms.txt](https://docs.smcraft.jgwill.com/llms.txt)
 - **Full**: [docs.smcraft.jgwill.com/llms-full.txt](https://docs.smcraft.jgwill.com/llms-full.txt)

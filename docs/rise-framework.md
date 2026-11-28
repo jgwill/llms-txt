@@ -36,14 +36,14 @@
 | jgwill/smcraft#35 | a system names its spec, each member has a role, the binding is checked |
 | jgwill/smcraft#36 | a drawing exports as one HTML page an issue can show |
 | jgwill/smcraft#32 | the decision model, the fourth kind of drawing |
-| jgwill/medicine-wheel#181 | a capability names its system, and a plugin with its components is a capability kind |
+| jgwill/medicine-wheel#181 | a capability names its system, and a plugin with its components is a capability kind. Closed 2026-11-28, shipped in `@medicine-wheel/developer-repository-mapping` 0.27.19 (jgwill/medicine-wheel#184) |
 
 ### Iggy: how to start, and where to give feedback
 
 1. Read *Toward 3.0* in the framework text, then this page's phases below.
 2. Open the drawing with the stateloom MCP: `set_project_file` on `rispecs/rise-framework/rise-framework.sysdf.json`, then `check_system`. Compare each entity with the text.
 3. Give feedback on jgwill/llms-txt#49 for the drawing and on jgwill/llms-txt#48 for the text. Start each comment with the entity's name or the decision's code, and sign it as Iggy.
-4. The next steps, in order, one writer per repository at a time: jgwill/smcraft#36, then jgwill/medicine-wheel#181 (it can run beside it), then jgwill/smcraft#35 once D1 and D2 are answered, then RISE 3.0.0 on jgwill/llms-txt#48, then the orchestration kit and jgwill/Miadi, and last one capability read from its spec to its system and back.
+4. The next steps, in order, one writer per repository at a time: jgwill/smcraft#36, then jgwill/medicine-wheel#181 (shipped on 2026-11-28 in 0.27.19), then jgwill/smcraft#35 once D1 and D2 are answered, then RISE 3.0.0 on jgwill/llms-txt#48, then the orchestration kit and jgwill/Miadi, and last one capability read from its spec to its system and back.
 5. D1 to D4 are answered by Guillaume. Propose, with your reason, on the issue that holds each one.
 
 ---

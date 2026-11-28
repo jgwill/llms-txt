@@ -78,14 +78,14 @@ Four decisions are open. A spec written now does not settle them. They are the p
 
 ### The upgrade path, by repository
 
-Recommended, not started. Each line is carried by its own issue, in this order: the RISE text names the rule, the loom carries and checks it, the wheel lets a capability name its system, and the kit and the Factory use it.
+Recommended. The Medicine Wheel's line shipped on 2026-11-28 (`@medicine-wheel/developer-repository-mapping` 0.27.19, jgwill/medicine-wheel#184), and the kit's capability file has begun to state its plugins. The others are open. Each line is carried by its own issue, in this order: the RISE text names the rule, the loom carries and checks it, the wheel lets a capability name its system, and the kit and the Factory use it.
 
 | Repository | What it gains | Issue |
 |---|---|---|
 | jgwill/llms-txt | 3.0.0: a Model-driven specification section in Phase 3, a paragraph in Phase 4 and in the Return, the system file in `llms-rispecs-layout.md` | jgwill/llms-txt#48, jgwill/llms-txt#44 |
 | jgwill/smcraft (`@miadi/stateloom*`) | a system names its spec (`binding`), each member has a role and may be marked `executed`, checks Y006, Y007 and B001 to B003, `generate_rispec` writes into the topic folder, `smcx rispec`, the decision model as a fourth kind | jgwill/smcraft#35, jgwill/smcraft#32 |
-| jgwill/medicine-wheel | a capability names the system that draws it, a plugin and its components (skills, agents, hooks, commands, MCP servers) are a capability kind, a system and its drawings can be nodes on the wheel | jgwill/medicine-wheel#181, jgwill/medicine-wheel#151 |
-| jgwill/miadi-orchestration-kit | its plugins (`miadi-stateloom`, `mia-episode-companion` and others) open the system of an episode's or a capability's topic on the canvas, and its capability file states each plugin as a plugin | |
+| jgwill/medicine-wheel | a capability names the system that draws it, a plugin and its components (skills, agents, hooks, commands, MCP servers) are a capability kind, a system and its drawings can be nodes on the wheel. Shipped in 0.27.19; `mw-repomap capabilities map --design` follows a capability to its drawings | jgwill/medicine-wheel#181, jgwill/medicine-wheel#151 (closed) |
+| jgwill/miadi-orchestration-kit | its plugins (`miadi-stateloom`, `mia-episode-companion` and others) open the system of an episode's or a capability's topic on the canvas, and its capability file states each plugin as a plugin. Begun: four plugins stated by 2026-11-28, and the operator desk's `repository-capabilities` skill teaches how | jgwill/miadi-orchestration-kit#168 |
 | jgwill/Miadi | `rispecs/AGENTS.md` names the drawing files, `@miadi/rispecs-builder` puts a topic's system before its prose, and the first bound topics are `session-hooks-interpretation/`, `pde/` and `media-generation/` | |
 | every repository with `llms.txt` and `llms-full.txt` | says which RISE version its rispecs follow and where its systems are | |
 | each host's installed copy (`/etc/claude-code/llms-rise-framework.txt`) | carries this repository's version | |
