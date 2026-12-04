@@ -1,8 +1,8 @@
 # RISE Framework for LLMs
 > A creative-oriented method in four phases, Reverse-engineer → Intent-extract → Specify → Export. It reads a prototype, names what its creator wanted to bring into being, writes that as prose code another LLM can build from, and lands the specification where it is built and remembered. A fifth movement, the Return, keeps the specification true as the code moves on. Each phase leaves a named file in `rispecs/`.
 
-**Version**: 2.4.0
-**Document ID**: llms-rise-framework-v2.4.0
+**Version**: 2.5.0
+**Document ID**: llms-rise-framework-v2.5.0
 **Drawn as**: [`rispecs/rise-framework/rise-framework.sysdf.json`](rispecs/rise-framework/), an ERD of the framework's entities and how they relate
 **Last Updated**: 2026-12-04
 **Content Source**: Synthesized from speclangportal250529, rise-framework-250713a3b, and creative orientation principles
@@ -13,6 +13,7 @@ v2.1.0: A `.kin.md` holds the specification's relationships across folders, laye
 v2.2.0: Every topic folder has a kin file, written with its first spec. *Relationship* means relationality as defined in `llms-relationality.md`, not a database relation. One vocabulary: came from, we rely on, relies on us, walks beside, holds a decision (jgwill/llms-txt#47)  
 v2.3.0: Toward 3.0, Model-Driven Specification. A new specification is written with its drawings (ERD, state machines, sequences), listed by one `<topic>.sysdf.json` and tied to the capability it draws. 2.x folders stay valid. What 3.0.0 holds open and the upgrade path for each repository are stated (jgwill/llms-txt#48)  
 v2.4.0: Weaverbird. The decision model is released as a fourth kind of drawing, with three uses: decide, build context (the read gate) and specify a decision so a person can review it. Its examples are Episodes 587 and 588 (jgwill/llms-txt#48, jgwill/llms-txt#50)  
+v2.5.0: Phase 4 exports the interface designed with a specification as one self-contained, interactive HTML file beside the spec, whatever kind of agent designed it (jgwill/llms-txt#48)  
 **Attribution**: Built upon SpecLang methodology by Johan Rosenkilde, Russell Horton, Krzysztof Cieślak, and Jonathan Carter at GitHubNext
 **Composed by**: Guillaume D.Isabelle, 2025
 
@@ -483,6 +484,19 @@ The same specification is taken up by different readers. An export file (`NN-exp
 - Interaction Principles: Enabling rather than forcing user advancement
 - Usability Guidelines: Adequate dynamics in interface design
 
+#### The designed interface, as HTML {#export-interface-html}
+
+When a screen was designed with the specification (a canvas, a wireframe, a mockup), Phase 4 exports it as one HTML file beside the spec: `NN-<topic>-mockup.html`, named after the spec it shows.
+
+- **It opens from a clone, in any browser.** CSS and script are inline. The only outside request allowed is fonts. It needs no account, no service and no design tool.
+- **It is interactive.** It runs the proposed behaviour with its own script, from the same states and data the design used, and marks example data as example.
+- **Without script it shows its first state.** The first render is written into the page as plain HTML, so the same file works as a GitHub issue artifact and in any viewer that runs no script.
+- **It carries no runtime that is not ours to copy.** A design tool's own runtime stays with the tool, and the file brings a small runtime of its own.
+- **Any kind of agent writes it the same way.** Claude Code, Codex, Gemini and others write the same file, from whatever tool they designed in. A design-canvas screen is exported by `dc-export.py` (skill `proposal-visualization`, jgwill/miadi-orchestration-kit).
+- **The spec names it in its first lines.** The issue that carries the proposal links it or attaches it.
+
+Example: `rispecs/tide-runtime/returning-tide/01-sessions-cockpit-mockup.html` in jgwill/Miadi (Episode 588, miadi-chronicle://588).
+
 #### Recording the Export {#recording-the-export}
 
 The export is complete when the episode that prompted it lists its products in `episode.yaml`:
@@ -497,6 +511,7 @@ The Return starts from these lists.
 - A row for the topic in `rispecs/README.md`: its desired outcome in a sentence, its status, its issue.
 - **Named from both sides.** Each relative that relies on the spec (a package, an app, a plugin) names it back in its own kin file or `KINSHIP.md`, or receives an issue asking it to.
 - The `rispecs:` entry in the episode's `episode.yaml`.
+- `NN-<topic>-mockup.html` beside the spec, when a screen was designed with it: interactive, self-contained, and readable without script.
 
 ### ↺ The Return: Keeping Specifications Alive {#the-return}
 
