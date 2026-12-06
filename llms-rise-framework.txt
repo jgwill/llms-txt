@@ -1,10 +1,10 @@
 # RISE Framework for LLMs
 > A creative-oriented method in four phases, Reverse-engineer → Intent-extract → Specify → Export. It reads a prototype, names what its creator wanted to bring into being, writes that as prose code another LLM can build from, and lands the specification where it is built and remembered. A fifth movement, the Return, keeps the specification true as the code moves on. Each phase leaves a named file in `rispecs/`.
 
-**Version**: 2.5.0
-**Document ID**: llms-rise-framework-v2.5.0
+**Version**: 2.5.1
+**Document ID**: llms-rise-framework-v2.5.1
 **Drawn as**: [`rispecs/rise-framework/rise-framework.sysdf.json`](rispecs/rise-framework/), an ERD of the framework's entities and how they relate
-**Last Updated**: 2026-12-04
+**Last Updated**: 2026-12-06
 **Content Source**: Synthesized from speclangportal250529, rise-framework-250713a3b, and creative orientation principles
 v1.3.0: Exportation names where specs land and how they bind to a chronicle episode (jgwill/Miadi#769, jgwill/miadi-orchestration-kit#80)
 v1.4.0: Where Specifications Land is one tree, read in R → I → S → E order; the layout lives in `llms-rispecs-layout.md` (jgwill/llms-txt#45)
@@ -14,6 +14,7 @@ v2.2.0: Every topic folder has a kin file, written with its first spec. *Relatio
 v2.3.0: Toward 3.0, Model-Driven Specification. A new specification is written with its drawings (ERD, state machines, sequences), listed by one `<topic>.sysdf.json` and tied to the capability it draws. 2.x folders stay valid. What 3.0.0 holds open and the upgrade path for each repository are stated (jgwill/llms-txt#48)  
 v2.4.0: Weaverbird. The decision model is released as a fourth kind of drawing, with three uses: decide, build context (the read gate) and specify a decision so a person can review it. Its examples are Episodes 587 and 588 (jgwill/llms-txt#48, jgwill/llms-txt#50)  
 v2.5.0: Phase 4 exports the interface designed with a specification as one self-contained, interactive HTML file beside the spec, whatever kind of agent designed it (jgwill/llms-txt#48)  
+v2.5.1: Weaverbird's runner is released: `smcx decide` and `run_decision` run a decision model from its document (jgwill/smcraft#39). The loom admits a decision model in a system today, and D3 decides whether it stays. The skills to draw with name `stateloom-decision` and `stateloom-stage`  
 **Attribution**: Built upon SpecLang methodology by Johan Rosenkilde, Russell Horton, Krzysztof Cieślak, and Jonathan Carter at GitHubNext
 **Composed by**: Guillaume D.Isabelle, 2025
 
@@ -56,11 +57,11 @@ The model also tells an agent what a repository can do. Each system draws one ca
 | data | entity-relationship drawing | `*.erdf.json` | the Data section, its models and their relations |
 | behaviour | state machine | `*.smdf.json` | a lifecycle, a component's states, a structural tension chart (`llms-stc-state-machine.md`) |
 | usage | sequence drawing | `*.sqdf.json` | a Creative Advancement Scenario (jgwill/llms-txt#44) |
-| decision | decision model | `*.dmdf.json` | a decision the spec describes and an agent makes more than once. Released as smcraft rispec 85 (jgwill/smcraft#33). It sits beside the spec. Whether it is a member of a system is still D3. See [Weaverbird](#weaverbird) |
+| decision | decision model | `*.dmdf.json` | a decision the spec describes and an agent makes more than once. Released as smcraft rispec 85 (jgwill/smcraft#33), run by `smcx decide` and `run_decision` (jgwill/smcraft#39). It sits beside the spec. The loom admits it as a member of a system today, and whether it stays one is D3. See [Weaverbird](#weaverbird) |
 
 2. **A kind may have several drawings.** A topic may hold two ERDs and three machines. Until a member carries a role (jgwill/smcraft#35), tell them apart by file name and by the member's `notes`, and list each one in the spec's first lines.
 3. **The spec names its system and the capability it draws in its first lines.** The system by file name, the capability by its address `miadi-capability://<owner>/<repo>/<kind>/<name>` when the repository has a `.miadi/capabilities.jsonl`. The drawings sit beside the spec, flat in the topic folder.
-4. **Draw with the loom.** The `@miadi/stateloom-mcp` server or the `smcx` CLI, with the skills `stateloom-system`, `stateloom-erd`, `stateloom-design` and `stateloom-sequence`. `check_system` reports where a name crossing between drawings does not agree. `replay_scenario` walks a sequence through the machines. `generate_rispec` on the system gives back prose to read against the spec.
+4. **Draw with the loom.** The `@miadi/stateloom-mcp` server or the `smcx` CLI, with the skills `stateloom-system`, `stateloom-erd`, `stateloom-design`, `stateloom-sequence` and `stateloom-decision`, and `stateloom-stage` to show the drawings on a person's canvas and read what they mark. `check_system` reports where a name crossing between drawings does not agree. `replay_scenario` walks a sequence through the machines. `generate_rispec` on the system gives back prose to read against the spec.
 5. **Close the loop with the capability.** After the spec and its system exist, add the spec to the capability's `specifications` (`rise://<owner>/<repo>/rispecs/<topic>/...`). Then a reader can start from either end.
 
 ### Weaverbird: drawings people and agents talk over, and decisions agents run (2.4.0) {#weaverbird}
@@ -90,7 +91,7 @@ What the decision model changes in the method:
 - **The Return.** A person's rulings are the evidence for the model's next version. A change of rules is replayed on recorded answers before it is used.
 - **Reading.** Run the read gate on a file before reading it whenever its relevance is uncertain.
 
-**Where it is (2026-12-04).** The format is merged (jgwill/smcraft#33, `0569783`). The State Loom runner is not released (branch `feat/85-decision-runner`). Until it is, run a model with Episode 587's `companion-next-act-261203/run.mjs`, adopted on gaia as `weaverbird/run.mjs` (jgwill/gaia).
+**Where it is (2026-12-06).** The format is merged (jgwill/smcraft#33, `0569783`) and the runner is released (jgwill/smcraft#39, `f7c9d00`): `smcx decide` in `@miadi/stateloom-cli` 0.1.9 and the MCP tool `run_decision` in `@miadi/stateloom-mcp` 0.6.0 run a model from its document and append one ledger line that names its version and sha256, and `smcx decide --replay <id>` replays a recorded run with no engine. Lines written earlier by Episode 587's prototype runner (`companion-next-act-261203/run.mjs`, adopted on gaia as `weaverbird/run.mjs`) are keyed `decision_id`, and `--replay` does not find them yet (jgwill/miadi-orchestration-kit#187). Reviewing a decision on the drawing it ran on is specified in rispec 85 0.3 and not built.
 
 ### What stays compatible
 
@@ -104,7 +105,7 @@ Four decisions are open. A spec written now does not settle them. They are the p
 
 - **D1.** Which side is trusted when the prose and an executed drawing differ. The proposal: the drawing for names, structure and behaviour, the prose for intent and for what a person decided.
 - **D2.** Drawings flat beside the spec, or in a `drawings/` subfolder for a large topic.
-- **D3.** Whether a decision model joins a system (Q3 of jgwill/smcraft#32).
+- **D3.** Whether a decision model joins a system (Q3 of jgwill/smcraft#32). The loom admits it today, by one entry in `MEMBER_KINDS`.
 - **D4.** An `#<Element>` fragment on `rise://` addresses, so the prose can cite one state or one entity.
 
 ### The upgrade path, by repository
@@ -114,7 +115,7 @@ Recommended. The Medicine Wheel's line shipped on 2026-11-28 (`@medicine-wheel/d
 | Repository | What it gains | Issue |
 |---|---|---|
 | jgwill/llms-txt | 3.0.0: a Model-driven specification section in Phase 3, a paragraph in Phase 4 and in the Return, the system file in `llms-rispecs-layout.md` | jgwill/llms-txt#48, jgwill/llms-txt#44 |
-| jgwill/smcraft (`@miadi/stateloom*`) | a system names its spec (`binding`), each member has a role and may be marked `executed`, checks Y006, Y007 and B001 to B003, `generate_rispec` writes into the topic folder, `smcx rispec`, the decision model as a fourth kind | jgwill/smcraft#35, jgwill/smcraft#32 |
+| jgwill/smcraft (`@miadi/stateloom*`) | a system names its spec (`binding`), each member has a role and may be marked `executed`, checks Y006, Y007 and B001 to B003, `generate_rispec` writes into the topic folder, `smcx rispec`. The decision model as a fourth kind landed (jgwill/smcraft#33, jgwill/smcraft#39) | jgwill/smcraft#35, jgwill/smcraft#32 |
 | jgwill/medicine-wheel | a capability names the system that draws it, a plugin and its components (skills, agents, hooks, commands, MCP servers) are a capability kind, a system and its drawings can be nodes on the wheel. Shipped in 0.27.19; `mw-repomap capabilities map --design` follows a capability to its drawings | jgwill/medicine-wheel#181, jgwill/medicine-wheel#151 (closed) |
 | jgwill/miadi-orchestration-kit | its plugins (`miadi-stateloom`, `mia-episode-companion` and others) open the system of an episode's or a capability's topic on the canvas, and its capability file states each plugin as a plugin. Begun: four plugins stated by 2026-11-28, and the operator desk's `repository-capabilities` skill teaches how | jgwill/miadi-orchestration-kit#168 |
 | jgwill/Miadi | `rispecs/AGENTS.md` names the drawing files, `@miadi/rispecs-builder` puts a topic's system before its prose, and the first bound topics are `session-hooks-interpretation/`, `pde/` and `media-generation/` | |
